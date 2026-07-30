@@ -1,0 +1,95 @@
+# ┌──────────────────────────────────────────────────────────────┐
+# │  СИНТЕТИЧЕСКИЙ ПРИМЕР. ВСЕ ДАННЫЕ ВЫМЫШЛЕНЫ.                 │
+# │  Никакого реального инцидента, лиц и организаций не описывает.│
+# │  Существует только для демонстрации формата.                 │
+# │  Номер 2026-000 зарезервирован за примером.                  │
+# └──────────────────────────────────────────────────────────────┘
+
+# Схема: schema/case.schema.json · справочник: docs/TAXONOMY.md
+
+# ── Идентификация ──────────────────────────────────────────────
+id: "2026-000"
+slug: "primer-shablon"
+title: "ПРИМЕР (вымышленный): раскладка отравленной приманки в жилом районе"
+
+# ── Состояние ──────────────────────────────────────────────────
+status: draft            # пример не является делом, поэтому draft
+confidence: probable
+severity: S2
+public: false            # пример не попадает в публичный индекс
+
+# ── Даты ───────────────────────────────────────────────────────
+opened: 2026-03-04
+updated: 2026-04-18
+incident_date: 2026-02-27
+incident_precision: day
+
+# ── Суть инцидента ─────────────────────────────────────────────
+category: [poisoning, distribution]
+species: [dog, cat]
+victims_count: 6
+victims_outcome: killed
+organized: false
+monetized: false
+
+# ── География: не точнее города ────────────────────────────────
+country: RU
+region: "Н-ская область"
+city: "Н-ск"
+
+# ── Фигуранты ──────────────────────────────────────────────────
+subjects:
+  - ref: S1
+    type: private_person
+    role: suspect
+    disclosure: le_only
+    identified: true
+    note: "Предполагаемый исполнитель. Установлен, данные направлены в органы, в репозитории отсутствуют"
+  - ref: S2
+    type: unknown
+    role: distributor
+    disclosure: le_only
+    identified: false
+    note: "Автор публикации с описанием способа. Личность не установлена"
+  - ref: S3
+    type: private_person
+    role: cleared
+    disclosure: le_only
+    identified: true
+    note: "Проверялся по первичной наводке, причастность исключена (см. раздел 5)"
+
+# ── Где обнаружено ─────────────────────────────────────────────
+platforms: [telegram, offline]
+
+# ── Доказательства ─────────────────────────────────────────────
+evidence:
+  count: 5
+  archived: 1
+  log: evidence/evidence-log.csv
+  manifest: evidence/MANIFEST.sha256
+
+# ── Обращения в органы ─────────────────────────────────────────
+reports:
+  - authority: "ОП №_ УМВД России по г. Н-ску"
+    channel: "электронная приёмная, с квитанцией"
+    submitted: 2026-03-11
+    reference: "КУСП-0000"
+    deadline: 2026-04-10
+    outcome: refused
+    appealed: true
+    note: "Основание отказа: невозможность установления лица. Материалы раздела 5 в постановлении не оценены"
+  - authority: "Прокуратура района, г. Н-ск"
+    channel: "личная подача, отметка на копии"
+    submitted: 2026-04-15
+    reference: null
+    deadline: 2026-05-15
+    outcome: registered
+    appealed: false
+    note: "Жалоба в порядке ст. 124 УПК РФ на постановление об отказе"
+
+# ── Служебное ──────────────────────────────────────────────────
+tags: [primer, shablon, dog-poisoning, local-chat]
+related: []
+takedown_requests: 0
+right_of_reply: false
+maintainers: ["@Orangepranik"]

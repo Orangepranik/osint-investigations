@@ -1,0 +1,2 @@
+# SHA-256 доказательств дела. Пересчёт: make manifest CASE=cases/2026/2026-000-primer-shablon
+8c8225358481ce93674b5590b2ff23e70a61a641c32625267039cdd8a1a44a52  evidence/E-02.txt

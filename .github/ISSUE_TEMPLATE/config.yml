@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Животное страдает прямо сейчас"
+    url: "https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/docs/EVIDENCE.md#фиксация-по-горячим-следам"
+    about: "Сначала 102 или 112. Затем — фиксация материалов по инструкции, и только потом issue."
+  - name: "Приватная передача сведений"
+    url: "https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/SECURITY.md"
+    about: "Установочные данные, документы, контакты свидетелей — не в публичный issue."
+  - name: "Правила поведения"
+    url: "https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/CODE_OF_CONDUCT.md"
+    about: "Призывы к расправе и персональные данные удаляются, автор блокируется."
+  - name: "Формат дел и методика"
+    url: "https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/docs/REPORT_FORMAT.md"
+    about: "Как устроено дело и как оформить своё."

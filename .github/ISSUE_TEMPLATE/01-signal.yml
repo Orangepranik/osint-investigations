@@ -1,0 +1,128 @@
+name: "Сигнал"
+description: "Есть факт жестокого обращения с животным — публикация, видео, случай во дворе"
+title: "[Сигнал] "
+labels: ["сигнал", "триаж"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Если животное страдает прямо сейчас — сначала звонок
+
+        Полиция — **102**, единый номер — **112**. Затем возвращайтесь сюда.
+
+        ### Прежде чем писать — зафиксируйте
+
+        Публикации живут часы. Скриншот целиком (с адресной строкой и датой),
+        запись экрана при прокрутке, ссылка в archive.today. Как правильно —
+        [docs/EVIDENCE.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/docs/EVIDENCE.md#фиксация-по-горячим-следам).
+
+        ### Не публикуйте здесь персональные данные
+
+        Ни свои, ни чужие: адреса, телефоны, паспорта, места работы,
+        фото документов, данные детей. Публичный issue виден всем и остаётся
+        в кешах после удаления. Такие сведения передаются приватно —
+        [SECURITY.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Коротко и по фактам. Без оценок — они не помогут делу.
+      placeholder: "Во дворе обнаружена отравленная приманка, погибли животные…"
+    validations:
+      required: true
+
+  - type: input
+    id: when
+    attributes:
+      label: Когда
+      description: Дата или период. Если точно не знаете — так и напишите.
+      placeholder: "27.02.2026 или «конец февраля 2026»"
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Где
+      description: "Город и регион. **Не указывайте улицу, дом и двор** — этого не нужно для сигнала."
+      placeholder: "Екатеринбург, Свердловская область"
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Ссылки на публикации
+      description: |
+        По одной ссылке в строке. По возможности — на **первоисточник**,
+        а не на репост. Если публикация уже удалена — укажите это.
+      placeholder: |
+        https://…  (оригинальная публикация)
+        https://…  (репост, откуда узнали)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: copies
+    attributes:
+      label: Есть ли у вас копии материалов
+      options:
+        - "Да, есть скриншоты и/или файлы"
+        - "Да, есть, но только пересланные через мессенджер"
+        - "Нет, только ссылка"
+        - "Публикация уже удалена, копий нет"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: species
+    attributes:
+      label: Кто пострадал
+      multiple: true
+      options:
+        - собака
+        - кошка
+        - птица
+        - лошадь
+        - сельскохозяйственные животные
+        - дикие животные
+        - другое
+        - неизвестно
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reported
+    attributes:
+      label: Обращались ли уже в органы
+      options:
+        - "Нет"
+        - "Да, заявление подано, номер КУСП есть"
+        - "Да, но заявление не приняли или номер неизвестен"
+        - "Получен отказ"
+        - "Не знаю"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Что ещё важно
+      description: |
+        Свидетели (без их контактов и данных), камеры поблизости,
+        связь с другими случаями, реакция автора публикации.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Подтверждения
+      options:
+        - label: "В тексте issue нет персональных данных: адресов, телефонов, паспортов, данных детей и родственников"
+          required: true
+        - label: "Я не приложил(а) сюда видео или фото самой жестокости"
+          required: true
+        - label: "Я понимаю, что репозиторий не занимается самосудом, и не жду его"
+          required: true

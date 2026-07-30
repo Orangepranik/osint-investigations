@@ -1,0 +1,70 @@
+# Карточка дела. Схема: schema/case.schema.json
+# Справочник значений: docs/TAXONOMY.md
+# Проверка: python3 scripts/validate_cases.py
+
+# ── Идентификация ──────────────────────────────────────────────
+id: "{{ID}}"
+slug: "{{SLUG}}"
+title: "{{TITLE}}"
+
+# ── Состояние ──────────────────────────────────────────────────
+status: draft            # draft | investigating | published | escalated | resolved | cold | retracted
+confidence: unverified   # confirmed | probable | possible | unverified
+severity: S3             # S1 | S2 | S3 | S4
+public: false            # true — только после чек-листа REPORT_FORMAT.md §8
+
+# ── Даты (ISO 8601) ────────────────────────────────────────────
+opened: {{TODAY}}
+updated: {{TODAY}}
+incident_date: null      # YYYY-MM-DD либо null
+incident_precision: unknown   # day | month | year | range | unknown
+
+# ── Суть инцидента ─────────────────────────────────────────────
+category: [other]        # см. TAXONOMY.md, можно несколько
+species: [other]
+victims_count: null
+victims_outcome: unknown # unknown | unharmed | injured | killed | mixed | rescued
+organized: false         # признаки группы или системности
+monetized: false         # жестокость ради донатов/просмотров — квалифицирующий признак
+
+# ── География: НЕ ТОЧНЕЕ ГОРОДА ────────────────────────────────
+country: RU
+region: "не указано"
+city: "не указано"
+
+# ── Фигуранты: в репозитории только S1..Sn, расшифровка в handover/ ──
+subjects:
+  - ref: S1
+    type: unknown        # private_person | public_figure | legal_entity | unknown
+    role: unknown        # suspect | organizer | distributor | witness | cleared | unknown
+    disclosure: le_only  # public | le_only | ngo_only | sealed
+    identified: false
+    note: ""
+
+# ── Где обнаружено ─────────────────────────────────────────────
+platforms: [other]
+
+# ── Доказательства ─────────────────────────────────────────────
+evidence:
+  count: 0
+  archived: 0
+  log: evidence/evidence-log.csv
+  manifest: evidence/MANIFEST.sha256
+
+# ── Обращения в органы (сроки — docs/LEGAL_RU.md) ──────────────
+reports: []
+# reports:
+#   - authority: "ОП №_ УМВД России по г. _"
+#     channel: "электронная приёмная МВД"
+#     submitted: {{TODAY}}
+#     reference: null      # КУСП, без персональных данных сотрудников
+#     deadline: null       # контрольный срок ответа
+#     outcome: pending     # pending | registered | refused | case_opened | closed | unknown
+#     appealed: false
+
+# ── Служебное ──────────────────────────────────────────────────
+tags: []
+related: []
+takedown_requests: 0
+right_of_reply: false
+maintainers: ["{{MAINTAINER}}"]

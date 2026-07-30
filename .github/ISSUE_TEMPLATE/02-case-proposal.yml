@@ -1,0 +1,153 @@
+name: "Заявка на дело"
+description: "Материал уже собран, готов оформить полноценное дело по формату репозитория"
+title: "[Дело] "
+labels: ["заявка-на-дело"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Это заявка на **оформление дела**, а не сигнал. Если материал ещё
+        не собран — используйте шаблон «Сигнал».
+
+        Перед заполнением: [docs/REPORT_FORMAT.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/docs/REPORT_FORMAT.md)
+        и [POLICY.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/POLICY.md).
+
+        **Установочные данные фигурантов в этот issue не вносятся.**
+        Они передаются приватно ([SECURITY.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/SECURITY.md))
+        и живут только в `handover/` — вне репозитория.
+
+  - type: input
+    id: title
+    attributes:
+      label: Рабочее название дела
+      description: "Без имён физлиц и без адресов. Например: «Раскладка отравленной приманки в микрорайоне Западный»"
+    validations:
+      required: true
+
+  - type: input
+    id: place
+    attributes:
+      label: Город и регион
+      placeholder: "Екатеринбург, Свердловская область"
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Дата инцидента
+      placeholder: "27.02.2026 (или период)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Категория
+      description: "Справочник — [docs/TAXONOMY.md](https://github.com/Orangepranik/fuck_the_sadists_osint/blob/main/docs/TAXONOMY.md)"
+      multiple: true
+      options:
+        - "побои / истязание"
+        - "убийство животного"
+        - "отравление"
+        - "стрельба"
+        - "капканы, петли"
+        - "съёмка и распространение жестокости"
+        - "жестокость за донаты / на заказ"
+        - "бои животных"
+        - "ненадлежащее содержание"
+        - "псевдоприют, массовое содержание"
+        - "оставление животного"
+        - "разведение с нарушениями"
+        - "незаконный отлов и умерщвление"
+        - "угрозы животному или через животное"
+        - "иное"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Резюме
+      description: "3–6 предложений: что произошло, что установлено, на какой стадии."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Что уже собрано
+      description: |
+        Перечислите доказательства без ссылок на персональные данные:
+        сколько единиц, какого типа, есть ли архивные копии и хеши.
+      placeholder: |
+        - 12 скриншотов публикаций, все с архивными копиями
+        - запись экрана прокрутки чата
+        - обезличенное заключение ветклиники
+        - 3 фото места
+    validations:
+      required: true
+
+  - type: dropdown
+    id: identified
+    attributes:
+      label: Установлен ли фигурант
+      options:
+        - "Нет"
+        - "Установлен публичный аккаунт-источник, личность неизвестна"
+        - "Личность установлена, готов передать данные приватно"
+        - "Установлено юридическое лицо или ИП"
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Как устанавливали
+      description: |
+        Логика вывода: какие признаки сопоставлялись, из каких открытых источников.
+        Также — какие версии проверяли и отбросили.
+      placeholder: |
+        Обратный поиск по кадрам — оригинал.
+        Сопоставление автора публикации и аккаунта по трём признакам: …
+        Проверена и отброшена версия о случайном отравлении: …
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reports
+    attributes:
+      label: Обращения в органы
+      options:
+        - "Не подавались"
+        - "Подано, ответ ожидается"
+        - "Зарегистрировано, есть номер КУСП"
+        - "Получен отказ, не обжалован"
+        - "Получен отказ, обжалован"
+        - "Дело возбуждено"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: who_writes
+    attributes:
+      label: Кто оформит дело
+      options:
+        - "Оформлю сам(а), пришлю pull request"
+        - "Передаю материал, оформлять не смогу"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Подтверждения
+      options:
+        - label: "Материалы получены **из открытых источников** законным путём: без доступа к чужим аккаунтам, без «пробивов» по закрытым базам, без выдачи себя за должностное лицо"
+          required: true
+        - label: "В этом issue нет персональных данных и нет контента жестокости"
+          required: true
+        - label: "Я прочитал(а) POLICY.md и понимаю «красные линии»"
+          required: true
+        - label: "Дело не связано с личным, соседским, деловым или семейным конфликтом"
+          required: true

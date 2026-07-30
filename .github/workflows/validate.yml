@@ -1,0 +1,48 @@
+name: Проверка дел
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Схема, состав файлов, красные линии
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Установка зависимостей
+        run: pip install -r scripts/requirements.txt
+
+      - name: Валидация дел
+        run: python3 scripts/validate_cases.py
+
+      - name: Актуальность индекса
+        run: python3 scripts/build_index.py --check
+
+      - name: handover/ не должен попадать в репозиторий
+        run: |
+          if git ls-files | grep -E '(^|/)handover/'; then
+            echo "::error::В репозитории есть файлы из handover/ — там установочные данные фигурантов."
+            echo "Порядок действий: POLICY.md → «Удаление персональных данных из истории git»"
+            exit 1
+          fi
+          echo "handover/ вне репозитория — порядок."
+
+      - name: Видео жестокости не должно попадать в репозиторий
+        run: |
+          if git ls-files | grep -Ei '\.(mp4|mov|avi|mkv|webm)$'; then
+            echo "::error::В репозитории есть видеофайлы. Контент жестокости не публикуется (POLICY.md)."
+            echo "Если ролик действительно необходим и проверен — объясните это в PR."
+            exit 1
+          fi
+          echo "Видеофайлов нет — порядок."

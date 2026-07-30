@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Orangepranik/fuck_the_sadists_osint/schema/case.schema.json",
+  "title": "Карточка дела (case.yml)",
+  "description": "Машиночитаемая карточка дела. Справочник значений — docs/TAXONOMY.md. Правила заполнения — docs/REPORT_FORMAT.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "slug", "title", "status", "confidence", "severity", "public",
+    "opened", "updated", "incident_precision", "category", "species",
+    "victims_outcome", "country", "region", "city", "subjects",
+    "platforms", "evidence", "reports", "tags", "maintainers"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{3}$",
+      "description": "YYYY-NNN, год открытия дела + сквозной номер"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "title": { "type": "string", "minLength": 8, "maxLength": 160 },
+
+    "status": {
+      "enum": ["draft", "investigating", "published", "escalated", "resolved", "cold", "retracted"]
+    },
+    "confidence": { "enum": ["confirmed", "probable", "possible", "unverified"] },
+    "severity": { "enum": ["S1", "S2", "S3", "S4"] },
+    "public": {
+      "type": "boolean",
+      "description": "Попадает ли дело в публичный индекс. false — черновик"
+    },
+
+    "opened": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "incident_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "incident_precision": { "enum": ["day", "month", "year", "range", "unknown"] },
+
+    "category": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "physical_abuse", "killing", "poisoning", "shooting", "trapping",
+          "torture_content", "monetized_cruelty", "animal_fighting", "neglect",
+          "hoarding", "abandonment", "illegal_breeding", "unlawful_culling",
+          "ritual", "threat", "distribution", "other"
+        ]
+      }
+    },
+    "species": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["dog", "cat", "bird", "horse", "farm", "wild", "exotic", "rodent", "fish", "other"]
+      }
+    },
+    "victims_count": { "type": ["integer", "null"], "minimum": 0 },
+    "victims_outcome": {
+      "enum": ["unknown", "unharmed", "injured", "killed", "mixed", "rescued"]
+    },
+    "organized": { "type": "boolean" },
+    "monetized": { "type": "boolean" },
+
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "region": { "type": "string", "minLength": 2 },
+    "city": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Точнее города — никогда. Ни улицы, ни дома, ни двора"
+    },
+
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "type", "role", "disclosure", "identified"],
+        "properties": {
+          "ref": { "type": "string", "pattern": "^S[0-9]+$" },
+          "type": { "enum": ["private_person", "public_figure", "legal_entity", "unknown"] },
+          "role": { "enum": ["suspect", "organizer", "distributor", "witness", "cleared", "unknown"] },
+          "disclosure": { "enum": ["public", "le_only", "ngo_only", "sealed"] },
+          "identified": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "telegram", "vk", "ok", "youtube", "tiktok", "instagram", "x",
+          "facebook", "twitch", "discord", "reddit", "forum", "website",
+          "marketplace", "whatsapp", "offline", "other"
+        ]
+      }
+    },
+
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "archived", "log", "manifest"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "archived": { "type": "integer", "minimum": 0 },
+        "log": { "type": "string" },
+        "manifest": { "type": "string" }
+      }
+    },
+
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authority", "submitted", "outcome"],
+        "properties": {
+          "authority": { "type": "string", "minLength": 3 },
+          "channel": { "type": "string" },
+          "submitted": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "reference": { "type": ["string", "null"] },
+          "deadline": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "outcome": {
+            "enum": ["pending", "registered", "refused", "case_opened", "closed", "unknown"]
+          },
+          "appealed": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "related": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{3}$" }
+    },
+    "takedown_requests": { "type": "integer", "minimum": 0 },
+    "right_of_reply": { "type": "boolean" },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^@[A-Za-z0-9-]+$" }
+    }
+  }
+}
